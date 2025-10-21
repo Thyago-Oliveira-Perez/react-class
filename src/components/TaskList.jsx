@@ -1,4 +1,4 @@
-import { ChevronRightIcon, TrashIcon } from "lucide-react";
+import { ChevronRightIcon, TrashIcon, CheckIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Button from "./Button";
 
@@ -18,9 +18,10 @@ const TaskList = ({ tasks, onTaskClick, onDeleteTaskClick }) => {
       {tasks.map((task) => (
         <li key={task.id} className="flex gap-2">
           <button
-            className={`bg-slate-400 text-left w-full text-white p-2 rounded-md ${task.isCompleted ? "line-through" : ""}`}
+            className={`bg-slate-400 text-left w-full text-white p-2 rounded-md ${task.isCompleted ? "line-through" : ""} flex items-center gap-2`}
             onClick={() => onTaskClick(task.id)}
           >
+            {task.isCompleted && <CheckIcon />}
             {task.title}
           </button>
           <Button onClick={() => onTaskTitleClick(task)}>
